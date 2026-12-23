@@ -7,7 +7,7 @@ src-git video https://github.com/openwrt/video.git
 src-git rtl9617c https://github.com/crysister/rtl9617c-packages.git^c404d0c3b601e76038a4facbb5f6a490b321b029
 src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys.git^7561dee9053e766d3a2a16adc251b62b688b3e98
 src-git --directory=luci-theme-argon argon https://github.com/jerrykuku/luci-theme-argon.git
-src-git --directory=luci-theme-glass argon https://github.com/rchen14b/luci-theme-glass.git
+src-git --directory=luci-theme-glass glass https://github.com/rchen14b/luci-theme-glass.git
 
 src-git naoki66_app https://github.com/naoki66/luci-app-airoha
 src-git honk https://github.com/kenzok8/openwrt-honk.git
