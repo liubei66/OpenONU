@@ -8,6 +8,7 @@ src-git rtl9617c https://github.com/crysister/rtl9617c-packages.git^c404d0c3b601
 src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys.git^7561dee9053e766d3a2a16adc251b62b688b3e98
 src-git --directory=luci-theme-argon argon https://github.com/jerrykuku/luci-theme-argon.git
 src-git --directory=luci-theme-glass glass https://github.com/rchen14b/luci-theme-glass.git
+src-git footstrap https://github.com/VizzleTF/luci-theme-footstrap.git
 
 src-git naoki66_app https://github.com/naoki66/luci-app-airoha
 src-git honk https://github.com/kenzok8/openwrt-honk.git
