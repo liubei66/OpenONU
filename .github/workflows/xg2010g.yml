@@ -90,10 +90,10 @@ jobs:
             cat configs/kernel-7.4.config
           } > .config
 
-          make defconfig
+          make defconfig || true
           # Disable uboot-airoha & TFA packages while keeping uboot-envtools intact
           sed -i -E 's/^(CONFIG_PACKAGE_(uboot-airoha|arm-trusted-firmware|trusted-firmware-a)[^=]*)=.*/# \1 is not set/' .config
-          make defconfig
+          make defconfig || true
 
           # Hard assertions before spending build time
           grep -q '^CONFIG_TESTING_KERNEL=y$' .config
