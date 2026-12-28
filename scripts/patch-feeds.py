@@ -465,21 +465,10 @@ def main() -> int:
             marker="$(CARGO_PKG_CONFIG_VARS)",
             old=(
                 "\t@test -x \"$(RTL9617C_CARGO)\" || { \\\n"
-                "\t\techo \"ERROR: Rust cargo not found (checked staging_dir, ~/.cargo/bin, PATH); install rustup + $(RTL9617C_RUST_TARGET) or pass RTL9617C_CARGO=... / RTL9617C_USE_HOST_RUST=1\" >&2; \\\n"
+                "\t\techo \"ERROR: Rust cargo not found (checked staging_dir, ~/.cargo/bin, PATH); install rustup + $(RTL9617C_RUST_TARGET) or pass RTL9617C_CARGO=...\" >&2; \\\n"
                 "\t\texit 1; \\\n"
                 "\t}\n"
-                "\t@if [ ! -d \"$$(\"$(dir $(RTL9617C_CARGO))rustc\" --print sysroot 2>/dev/null)/lib/rustlib/$(RTL9617C_RUST_TARGET)\" ]; then \\\n"
-                "\t\tif [ -x \"$(RTL9617C_RUSTUP)\" ]; then \\\n"
-                "\t\t\techo \"rtl9617c-pon-control: installing Rust target $(RTL9617C_RUST_TARGET) via rustup...\" >&2; \\\n"
-                "\t\t\t\"$(RTL9617C_RUSTUP)\" target add \"$(RTL9617C_RUST_TARGET)\" || exit 1; \\\n"
-                "\t\telse \\\n"
-                "\t\t\techo \"ERROR: Rust stdlib for $(RTL9617C_RUST_TARGET) not found and rustup unavailable; install target or pass RTL9617C_USE_HOST_RUST=1\" >&2; \\\n"
-                "\t\t\texit 1; \\\n"
-                "\t\tfi; \\\n"
-                "\tfi\n"
-                "\tmkdir -p \"$(RTL9617C_CARGO_HOME)\"\n"
-                "\tcd $(PKG_BUILD_DIR)/omci && CARGO_HOME=\"$(RTL9617C_CARGO_HOME)\" \\\n"
-                "\t\tRUSTC=\"$(dir $(RTL9617C_CARGO))rustc\" \\\n"
+                "\tcd $(PKG_BUILD_DIR)/omci && RUSTC=\"$(dir $(RTL9617C_CARGO))rustc\" \\\n"
                 "\t\tRUSTFLAGS=\"-C target-cpu=$(RTL9617C_RUST_CPU)\" $(RTL9617C_CARGO) build --release --locked \\\n"
                 "\t\t--target $(RTL9617C_RUST_TARGET)\n"
             ),
