@@ -13,3 +13,4 @@ src-git footstrap https://github.com/VizzleTF/luci-theme-footstrap.git
 src-git naoki66_app https://github.com/naoki66/luci-app-airoha
 src-git honk https://github.com/kenzok8/openwrt-honk.git
 src-git lucky https://github.com/sirpdboy/luci-app-lucky.git
+src-git rtp2httpd https://github.com/stackia/rtp2httpd.git
